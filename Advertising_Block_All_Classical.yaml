@@ -1,12 +1,9 @@
 payload:
   # Google 广告体系
-  - DOMAIN,pagead2.googlesyndication.com
   - DOMAIN,pagead-googlehosted.l.google.com
   - DOMAIN,partnerad.l.google.com
-  - DOMAIN,googleads.g.doubleclick.net
   - DOMAIN,adservice.google.com
   - DOMAIN,adservice.google.com.cn
-  - DOMAIN,www.googleadservices.com
   - DOMAIN-SUFFIX,doubleclick.net
   - DOMAIN-SUFFIX,doubleclick.com
   - DOMAIN-SUFFIX,googlesyndication.com
@@ -42,7 +39,6 @@ payload:
   - DOMAIN-SUFFIX,ads.tiktokv.com
   - DOMAIN-SUFFIX,analytics.tiktok.com
   - DOMAIN-SUFFIX,business-api.tiktok.com
-  - DOMAIN-SUFFIX,byteoversea.net
   - DOMAIN-SUFFIX,pangleglobal.com
   - DOMAIN-SUFFIX,pangle.io
 
@@ -58,7 +54,6 @@ payload:
   - DOMAIN-SUFFIX,adform.com
   - DOMAIN-SUFFIX,adition.com
   - DOMAIN-SUFFIX,admob.com
-  - DOMAIN-SUFFIX,adnxs.com
   - DOMAIN-SUFFIX,adroll.com
   - DOMAIN-SUFFIX,adsafeprotected.com
   - DOMAIN-SUFFIX,adsrvr.org
@@ -100,8 +95,6 @@ payload:
   - DOMAIN-SUFFIX,adjust.net.in
   - DOMAIN-SUFFIX,appsflyer.com
   - DOMAIN-SUFFIX,appsflyersdk.com
-  - DOMAIN-SUFFIX,branch.io
-  - DOMAIN-SUFFIX,branchlink.com
   - DOMAIN-SUFFIX,kochava.com
   - DOMAIN-SUFFIX,singular.net
   - DOMAIN-SUFFIX,tenjin.com
@@ -110,7 +103,6 @@ payload:
   - DOMAIN-SUFFIX,startappservice.com
   - DOMAIN-SUFFIX,startappexchange.com
   - DOMAIN-SUFFIX,tapjoy.com
-  - DOMAIN-SUFFIX,unityads.unity3d.com
   - DOMAIN-SUFFIX,unity3dads.com
 
   # 数据追踪、画像、热图和用户行为分析
@@ -142,7 +134,6 @@ payload:
   - DOMAIN-SUFFIX,freewheel.tv
   - DOMAIN-SUFFIX,spotxchange.com
   - DOMAIN-SUFFIX,spotx.tv
-  - DOMAIN-SUFFIX,brightcove.com
   - DOMAIN-SUFFIX,adswizz.com
   - DOMAIN-SUFFIX,adswizz.net
   - DOMAIN-SUFFIX,conviva.com
@@ -196,25 +187,6 @@ payload:
   - DOMAIN-SUFFIX,clk.sh
   - DOMAIN-SUFFIX,short.am
   - DOMAIN-SUFFIX,shorte.st
-
-  # 精确关键词：避免使用过宽的 ad / ads
-  - DOMAIN-KEYWORD,doubleclick
-  - DOMAIN-KEYWORD,googlesyndication
-  - DOMAIN-KEYWORD,googleadservices
-  - DOMAIN-KEYWORD,amazon-adsystem
-  - DOMAIN-KEYWORD,facebookads
-  - DOMAIN-KEYWORD,appsflyer
-  - DOMAIN-KEYWORD,adjust-sdk
-  - DOMAIN-KEYWORD,unityads
-  - DOMAIN-KEYWORD,adservice
-  - DOMAIN-KEYWORD,adserver
-  - DOMAIN-KEYWORD,adtracking
-
-  # DOMAIN-REGEX：Mihomo 支持，匹配典型广告主机名
-  - DOMAIN-REGEX,^ads?[0-9]*\..+$
-  - DOMAIN-REGEX,^.+\.(doubleclick|googlesyndication|googleadservices)\.com$
-  - DOMAIN-REGEX,^.+\.(adnxs|adsrvr|criteo|taboola|outbrain)\.(com|net|org)$
-  - DOMAIN-REGEX,^.+\.(appsflyer|adjust|branch|kochava)\.(com|io)$
 
   # GEOSITE：Mihomo 广告分类总集
   - GEOSITE,category-ads-all

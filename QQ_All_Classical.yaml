@@ -17,12 +17,5 @@ payload:
   - DOMAIN-SUFFIX,tenpay.com
   - DOMAIN-SUFFIX,soso.com
   - DOMAIN-SUFFIX,tencent.com
-  - DOMAIN-SUFFIX,tencent-cloud.net
-  - DOMAIN-SUFFIX,tencent-cloud.com
   - DOMAIN-SUFFIX,cdn-go.cn
-  - DOMAIN-SUFFIX,anticheatexpert.com
-  - DOMAIN-KEYWORD,qqweb
-  - DOMAIN-KEYWORD,qzone
-  - DOMAIN-KEYWORD,qqmail
-  - GEOSITE,tencent
 

@@ -1,35 +1,4 @@
 payload:
-  # DOMAIN：核心接口与入口
-  - DOMAIN,www.facebook.com
-  - DOMAIN,m.facebook.com
-  - DOMAIN,graph.facebook.com
-  - DOMAIN,connect.facebook.net
-  - DOMAIN,www.instagram.com
-  - DOMAIN,i.instagram.com
-  - DOMAIN,graph.instagram.com
-  - DOMAIN,www.threads.net
-  - DOMAIN,web.whatsapp.com
-  - DOMAIN,api.whatsapp.com
-  - DOMAIN,x.com
-  - DOMAIN,twitter.com
-  - DOMAIN,api.twitter.com
-  - DOMAIN,www.reddit.com
-  - DOMAIN,oauth.reddit.com
-  - DOMAIN,discord.com
-  - DOMAIN,discord.gg
-  - DOMAIN,www.tiktok.com
-  - DOMAIN,api.tiktokv.com
-  - DOMAIN,www.snapchat.com
-  - DOMAIN,www.pinterest.com
-  - DOMAIN,www.linkedin.com
-  - DOMAIN,www.tumblr.com
-  - DOMAIN,www.quora.com
-  - DOMAIN,www.twitch.tv
-  - DOMAIN,www.kick.com
-  - DOMAIN,bsky.app
-  - DOMAIN,mastodon.social
-  - DOMAIN,signal.org
-  - DOMAIN,line.me
 
   # Meta / Facebook / Instagram / Threads / WhatsApp
   - DOMAIN-SUFFIX,facebook.com
@@ -141,28 +110,6 @@ payload:
   - DOMAIN-SUFFIX,userapi.com
   - DOMAIN-SUFFIX,ok.ru
   - DOMAIN-SUFFIX,odnoklassniki.ru
-
-  # DOMAIN-KEYWORD
-  - DOMAIN-KEYWORD,facebook
-  - DOMAIN-KEYWORD,instagram
-  - DOMAIN-KEYWORD,whatsapp
-  - DOMAIN-KEYWORD,twitter
-  - DOMAIN-KEYWORD,reddit
-  - DOMAIN-KEYWORD,discord
-  - DOMAIN-KEYWORD,tiktok
-  - DOMAIN-KEYWORD,snapchat
-  - DOMAIN-KEYWORD,pinterest
-  - DOMAIN-KEYWORD,linkedin
-  - DOMAIN-KEYWORD,twitch
-
-  # DOMAIN-REGEX：Mihomo 支持
-  - DOMAIN-REGEX,^.+\.(facebook\.com|facebook\.net|fbcdn\.net)$
-  - DOMAIN-REGEX,^.+\.(instagram\.com|cdninstagram\.com)$
-  - DOMAIN-REGEX,^.+\.(whatsapp\.com|whatsapp\.net)$
-  - DOMAIN-REGEX,^.+\.(twitter\.com|twimg\.com|x\.com)$
-  - DOMAIN-REGEX,^.+\.(reddit\.com|redd\.it|redditmedia\.com)$
-  - DOMAIN-REGEX,^.+\.(discord\.com|discordapp\.com|discordapp\.net)$
-  - DOMAIN-REGEX,^.+\.(tiktok\.com|tiktokv\.com|tiktokcdn\.com)$
 
   # GEOSITE
   - GEOSITE,facebook
