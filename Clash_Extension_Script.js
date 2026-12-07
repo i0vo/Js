@@ -13,7 +13,8 @@ const HEALTH_CHECK = {
   "max-failed-times": 3
 };
 
-const RULE_REPO = "https://cdn.jsdelivr.net/gh/i0vo/Js@main/";
+// custom: 固定本次规则版本，避免 main 分支的 CDN 缓存混用新旧规则。
+const RULE_REPO = "https://cdn.jsdelivr.net/gh/i0vo/Js@bf7fcdfbffed1bb63d367df11c931e00c785a1e6/";
 const DEFAULT_NODE = "香港HK-B01";
 
 function unique(items) {
@@ -46,6 +47,13 @@ function main(config) {
   config["geodata-loader"] = "standard";
   config["geo-auto-update"] = true;
   config["geo-update-interval"] = 24;
+  // custom: Geo 数据也使用 CDN，避免后台更新回退到 GitHub 直连。
+  config["geox-url"] = {
+    geoip: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geoip.dat",
+    geosite: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geosite.dat",
+    mmdb: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/country.mmdb",
+    asn: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/GeoLite2-ASN.mmdb"
+  };
 
   config.profile = {
     ...(config.profile || {}),
@@ -135,6 +143,8 @@ function main(config) {
   ];
 
   config.rules = [
+    // custom: 局域网优先，避免进程规则把内网连接送入代理。
+    "RULE-SET,Lan,DIRECT",
     "RULE-SET,Advertising,🛡️ 广告拦截",
     "RULE-SET,WeChat,💬 微信/QQ",
     "RULE-SET,QQ,💬 微信/QQ",
@@ -146,7 +156,6 @@ function main(config) {
     "RULE-SET,Microsoft,🪟 Microsoft",
     "RULE-SET,Apple,DIRECT",
     "RULE-SET,Google,🔀 节点选择",
-    "RULE-SET,Lan,DIRECT",
     "RULE-SET,ChinaMax,DIRECT",
     "GEOIP,CN,DIRECT,no-resolve",
     "RULE-SET,Global,🔀 节点选择",
@@ -189,7 +198,7 @@ function main(config) {
       name,
       {
         ...RULE_BASE,
-        url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Clash/" + path,
+        url: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/" + path,
         path: "./ruleset/" + name + ".yaml"
       }
     ])
