@@ -122,24 +122,22 @@ function main(config) {
       tolerance: 50,
       proxies: nodes
     },
-    { name: "🐧 QQ", type: "select", proxies: unique(["DIRECT", ...common]) },
-    { name: "💬 微信", type: "select", proxies: unique(["DIRECT", ...common]) },
+    // custom: 微信和 QQ 共用策略，保留各自规则集便于维护。
+    { name: "💬 微信/QQ", type: "select", proxies: unique(["DIRECT", ...common]) },
     { name: "🎵 网易云", type: "select", proxies: ["🔀 节点选择", "DIRECT", "⚡ 自动选择", ...nodes] },
     { name: "📺 哔哩哔哩", type: "select", proxies: ["🔀 节点选择", "DIRECT", "⚡ 自动选择", ...nodes] },
     { name: "✈️ Telegram", type: "select", proxies: common },
     { name: "🌐 海外媒体", type: "select", proxies: common },
     { name: "🪟 Microsoft", type: "select", proxies: ["🔀 节点选择", "DIRECT", "⚡ 自动选择", ...nodes] },
     { name: "🤖 AI", type: "select", proxies: common },
-    { name: "🌧️ 雨云", type: "select", proxies: common },
     { name: "🛡️ 广告拦截", type: "select", proxies: ["REJECT", "DIRECT"] },
     { name: "🎯 兜底", type: "select", proxies: common }
   ];
 
   config.rules = [
     "RULE-SET,Advertising,🛡️ 广告拦截",
-    "RULE-SET,Rainyun,🌧️ 雨云",
-    "RULE-SET,WeChat,💬 微信",
-    "RULE-SET,QQ,🐧 QQ",
+    "RULE-SET,WeChat,💬 微信/QQ",
+    "RULE-SET,QQ,💬 微信/QQ",
     "RULE-SET,NetEaseMusic,🎵 网易云",
     "RULE-SET,BiliBili,📺 哔哩哔哩",
     "RULE-SET,Telegram,✈️ Telegram",
@@ -164,7 +162,6 @@ function main(config) {
     GlobalSocialMedia: "GlobalSocialMedia_All_Classical.yaml",
     Microsoft: "Microsoft_All_Classical.yaml",
     GlobalAI: "GlobalAI_All_Classical.yaml",
-    Rainyun: "Rainyun_All_Classical.yaml",
     Advertising: "Advertising_Block_All_Classical.yaml"
   };
 

@@ -1,6 +1,8 @@
 payload:
   # 微信、企业微信与微信支付核心域名
   - PROCESS-NAME,WeChat.exe
+  # custom: 新版 Windows 微信客户端进程名。
+  - PROCESS-NAME,Weixin.exe
   - PROCESS-NAME,WeChatApp.exe
   - PROCESS-NAME,WeChat
   - PROCESS-NAME,WXWork.exe
