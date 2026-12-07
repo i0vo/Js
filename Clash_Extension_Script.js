@@ -14,7 +14,7 @@ const HEALTH_CHECK = {
 };
 
 // custom: 固定本次规则版本，避免 main 分支的 CDN 缓存混用新旧规则。
-const RULE_REPO = "https://cdn.jsdelivr.net/gh/i0vo/Js@bf7fcdfbffed1bb63d367df11c931e00c785a1e6/";
+const RULE_REPO = "https://cdn.jsdelivr.net/gh/i0vo/Js@2454117172ad4ac145918ba45cbed1af69e129e6/";
 const DEFAULT_NODE = "香港HK-B01";
 
 function unique(items) {
@@ -37,7 +37,8 @@ function main(config) {
   }
 
   const preferredNodes = preferred(nodes, DEFAULT_NODE);
-  const common = ["🔀 节点选择", "⚡ 自动选择", ...nodes, "DIRECT"];
+  // custom: 各业务组跟随节点选择；DIRECT 仅在主选择组中由用户手动选择。
+  const common = ["🔀 节点选择", "⚡ 自动选择", ...nodes];
 
   config.mode = "rule";
   config.ipv6 = true;
@@ -64,6 +65,7 @@ function main(config) {
   config.dns = {
     enable: true,
     ipv6: true,
+    "respect-rules": true,
     "enhanced-mode": "fake-ip",
     "fake-ip-range": "198.18.0.1/16",
     "fake-ip-filter": [
@@ -83,23 +85,20 @@ function main(config) {
     ],
     "default-nameserver": ["119.29.29.29", "223.5.5.5"],
     nameserver: [
-      "https://dns.alidns.com/dns-query",
-      "https://doh.pub/dns-query"
-    ],
-    fallback: [
       "https://1.1.1.1/dns-query",
       "https://8.8.8.8/dns-query"
     ],
     "proxy-server-nameserver": [
       "https://dns.alidns.com/dns-query",
       "https://doh.pub/dns-query"
-    ],
-    "fallback-filter": { geoip: true, "geoip-code": "CN" }
+    ]
   };
 
   config.tun = {
     ...(config.tun || {}),
     "auto-route": true,
+    "strict-route": true,
+    "dns-hijack": ["any:53", "tcp://any:53"],
     "auto-detect-interface": true
   };
 
@@ -131,14 +130,14 @@ function main(config) {
       proxies: nodes
     },
     // custom: 微信和 QQ 共用策略，保留各自规则集便于维护。
-    { name: "💬 微信/QQ", type: "select", proxies: unique(["DIRECT", ...common]) },
-    { name: "🎵 网易云", type: "select", proxies: ["🔀 节点选择", "DIRECT", "⚡ 自动选择", ...nodes] },
-    { name: "📺 哔哩哔哩", type: "select", proxies: ["🔀 节点选择", "DIRECT", "⚡ 自动选择", ...nodes] },
+    { name: "💬 微信/QQ", type: "select", proxies: common },
+    { name: "🎵 网易云", type: "select", proxies: common },
+    { name: "📺 哔哩哔哩", type: "select", proxies: common },
     { name: "✈️ Telegram", type: "select", proxies: common },
     { name: "🌐 海外媒体", type: "select", proxies: common },
-    { name: "🪟 Microsoft", type: "select", proxies: ["🔀 节点选择", "DIRECT", "⚡ 自动选择", ...nodes] },
+    { name: "🪟 Microsoft", type: "select", proxies: common },
     { name: "🤖 AI", type: "select", proxies: common },
-    { name: "🛡️ 广告拦截", type: "select", proxies: ["REJECT", "DIRECT"] },
+    { name: "🛡️ 广告拦截", type: "select", proxies: ["REJECT", "🔀 节点选择"] },
     { name: "🎯 兜底", type: "select", proxies: common }
   ];
 
@@ -154,15 +153,16 @@ function main(config) {
     "RULE-SET,GlobalAI,🤖 AI",
     "RULE-SET,GlobalSocialMedia,🌐 海外媒体",
     "RULE-SET,Microsoft,🪟 Microsoft",
-    "RULE-SET,Apple,DIRECT",
+    "RULE-SET,Apple,🔀 节点选择",
     "RULE-SET,Google,🔀 节点选择",
-    "RULE-SET,ChinaMax,DIRECT",
-    "GEOIP,CN,DIRECT,no-resolve",
+    "RULE-SET,ChinaMax,🔀 节点选择",
+    "GEOIP,CN,🔀 节点选择,no-resolve",
     "RULE-SET,Global,🔀 节点选择",
     "MATCH,🎯 兜底"
   ];
 
   const customRules = {
+    Lan: "Lan_All_Classical.yaml",
     QQ: "QQ_All_Classical.yaml",
     WeChat: "WeChat_All_Classical.yaml",
     BiliBili: "BiliBili_All_Classical.yaml",
@@ -177,7 +177,6 @@ function main(config) {
   const upstreamRules = {
     Apple: "Apple/Apple_Classical_No_Resolve.yaml",
     Google: "Google/Google_No_Resolve.yaml",
-    Lan: "Lan/Lan.yaml",
     ChinaMax: "ChinaMax/ChinaMax_Classical_No_Resolve.yaml",
     Global: "Global/Global_Classical_No_Resolve.yaml"
   };
