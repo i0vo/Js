@@ -128,6 +128,7 @@ function main(config) {
       proxies: nodes
     },
     // custom: 微信和 QQ 共用策略，保留各自规则集便于维护。
+    { name: "☁️ 雨云", type: "select", proxies: ["DIRECT", ...common] },
     { name: "💬 微信/QQ", type: "select", proxies: common },
     { name: "🎵 网易云", type: "select", proxies: common },
     { name: "📺 哔哩哔哩", type: "select", proxies: common },
@@ -141,7 +142,7 @@ function main(config) {
 
   config.rules = [
     // custom: 用户指定雨云根域及全部子域名直连，优先于业务和国内代理规则。
-    "RULE-SET,Rainyun,DIRECT",
+    "RULE-SET,Rainyun,☁️ 雨云",
     // custom: 局域网优先，避免进程规则把内网连接送入代理。
     "RULE-SET,Lan,DIRECT",
     "RULE-SET,Advertising,🛡️ 广告拦截",
