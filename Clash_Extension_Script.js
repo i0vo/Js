@@ -37,8 +37,18 @@ function main(config) {
   }
 
   const preferredNodes = preferred(nodes, DEFAULT_NODE);
-  // custom: 业务组默认跟随节点选择，同时保留手动直连选项。
-  const common = ["🔀 节点选择", "⚡ 自动选择", "DIRECT", ...nodes];
+  // custom: 地区按订阅名称识别；自动测速只在同一区域内选择。
+  const regions = [
+    { name: "🇭🇰 香港自动", pattern: /香港|🇭🇰|\bHK\b|Hong\s*Kong/i },
+    { name: "🇸🇬 新加坡自动", pattern: /新加坡|狮城|🇸🇬|\bSG\b|Singapore/i },
+    { name: "🇯🇵 日本自动", pattern: /日本|东京|大阪|🇯🇵|\bJP\b|Japan/i },
+    { name: "🇺🇸 美国自动", pattern: /美国|🇺🇸|\bUS\b|United\s*States/i }
+  ].map((region) => ({ ...region, nodes: nodes.filter((node) => region.pattern.test(node)) }))
+    .filter((region) => region.nodes.length);
+  const regionalNames = regions.map((region) => region.name);
+  const common = ["🔀 节点选择", "⚡ 自动选择", "DIRECT", ...regionalNames];
+  const aiRegion = regions.find((region) => region.name === "🇸🇬 新加坡自动");
+  const aiChoices = aiRegion ? unique([aiRegion.name, ...common]) : common;
 
   config.mode = "rule";
   config.ipv6 = true;
@@ -118,15 +128,21 @@ function main(config) {
     {
       name: "🔀 节点选择",
       type: "select",
-      proxies: [...preferredNodes, "⚡ 自动选择", "DIRECT"]
+      proxies: [...preferredNodes, "⚡ 自动选择", ...regionalNames, "DIRECT"]
     },
     {
-      ...HEALTH_CHECK,
       name: "⚡ 自动选择",
+      type: "select",
+      // custom: 手动确定自动选择的地区，不根据延迟在不同地区间跳转。
+      proxies: regionalNames.length ? regionalNames : [preferredNodes[0]]
+    },
+    ...regions.map((region) => ({
+      ...HEALTH_CHECK,
+      name: region.name,
       type: "url-test",
       tolerance: 50,
-      proxies: nodes
-    },
+      proxies: region.nodes
+    })),
     // custom: 微信和 QQ 共用策略，保留各自规则集便于维护。
     { name: "☁️ 雨云", type: "select", proxies: unique(["DIRECT", ...common]) },
     { name: "💬 微信/QQ", type: "select", proxies: common },
@@ -135,7 +151,7 @@ function main(config) {
     { name: "✈️ Telegram", type: "select", proxies: common },
     { name: "🌐 海外媒体", type: "select", proxies: common },
     { name: "🪟 Microsoft", type: "select", proxies: common },
-    { name: "🤖 AI", type: "select", proxies: common },
+    { name: "🤖 AI", type: "select", proxies: aiChoices },
     { name: "🛡️ 广告拦截", type: "select", proxies: ["REJECT", "🔀 节点选择"] },
     { name: "🎯 兜底", type: "select", proxies: common }
   ];
