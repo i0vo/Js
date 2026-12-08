@@ -97,8 +97,6 @@ function main(config) {
   config.tun = {
     ...(config.tun || {}),
     "auto-route": true,
-    "strict-route": true,
-    "dns-hijack": ["any:53", "tcp://any:53"],
     "auto-detect-interface": true
   };
 
