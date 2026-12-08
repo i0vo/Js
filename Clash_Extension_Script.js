@@ -37,8 +37,8 @@ function main(config) {
   }
 
   const preferredNodes = preferred(nodes, DEFAULT_NODE);
-  // custom: 各业务组跟随节点选择；DIRECT 仅在主选择组中由用户手动选择。
-  const common = ["🔀 节点选择", "⚡ 自动选择", ...nodes];
+  // custom: 业务组默认跟随节点选择，同时保留手动直连选项。
+  const common = ["🔀 节点选择", "⚡ 自动选择", "DIRECT", ...nodes];
 
   config.mode = "rule";
   config.ipv6 = true;
@@ -128,7 +128,7 @@ function main(config) {
       proxies: nodes
     },
     // custom: 微信和 QQ 共用策略，保留各自规则集便于维护。
-    { name: "☁️ 雨云", type: "select", proxies: ["DIRECT", ...common] },
+    { name: "☁️ 雨云", type: "select", proxies: unique(["DIRECT", ...common]) },
     { name: "💬 微信/QQ", type: "select", proxies: common },
     { name: "🎵 网易云", type: "select", proxies: common },
     { name: "📺 哔哩哔哩", type: "select", proxies: common },
