@@ -14,7 +14,7 @@ const HEALTH_CHECK = {
 };
 
 // custom: 固定本次规则版本，避免 main 分支的 CDN 缓存混用新旧规则。
-const RULE_REPO = "https://cdn.jsdelivr.net/gh/i0vo/Js@3a5875d31eebdc4e368be0e59a1b6c244eb3125a/";
+const RULE_REPO = "https://cdn.jsdelivr.net/gh/i0vo/Js@4ec49c1d51a744f733d473b6a6e44d0c5acde6bd/";
 const DEFAULT_NODE = "香港HK-B01";
 
 function unique(items) {
