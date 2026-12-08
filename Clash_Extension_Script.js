@@ -14,7 +14,7 @@ const HEALTH_CHECK = {
 };
 
 // custom: 固定本次规则版本，避免 main 分支的 CDN 缓存混用新旧规则。
-const RULE_REPO = "https://cdn.jsdelivr.net/gh/i0vo/Js@2454117172ad4ac145918ba45cbed1af69e129e6/";
+const RULE_REPO = "https://cdn.jsdelivr.net/gh/i0vo/Js@3a5875d31eebdc4e368be0e59a1b6c244eb3125a/";
 const DEFAULT_NODE = "香港HK-B01";
 
 function unique(items) {
@@ -140,6 +140,8 @@ function main(config) {
   ];
 
   config.rules = [
+    // custom: 用户指定雨云根域及全部子域名直连，优先于业务和国内代理规则。
+    "RULE-SET,Rainyun,DIRECT",
     // custom: 局域网优先，避免进程规则把内网连接送入代理。
     "RULE-SET,Lan,DIRECT",
     "RULE-SET,Advertising,🛡️ 广告拦截",
@@ -160,6 +162,7 @@ function main(config) {
   ];
 
   const customRules = {
+    Rainyun: "Rainyun_All_Classical.yaml",
     Lan: "Lan_All_Classical.yaml",
     QQ: "QQ_All_Classical.yaml",
     WeChat: "WeChat_All_Classical.yaml",
