@@ -1,6 +1,9 @@
 payload:
   # custom: 抖音与哔哩哔哩共用策略，不匹配整个浏览器进程。
   - PROCESS-NAME,douyin.exe
+  # custom: 已核实本机抖音托盘及守护进程。
+  - PROCESS-NAME,douyin_tray.exe
+  - PROCESS-NAME,douyin_guard.exe
   - PROCESS-NAME,抖音.exe
   - DOMAIN-SUFFIX,douyin.com
   - DOMAIN-SUFFIX,iesdouyin.com
@@ -42,9 +45,7 @@ payload:
   # GEOSITE：需要 Mihomo GeoSite 数据库包含 bilibili 分类
   - GEOSITE,bilibili
 
-  # PROCESS-NAME：客户端进程名，包含用户指定的 blbl。
-  - PROCESS-NAME,blbl.exe
-  - PROCESS-NAME,blbl
+  # PROCESS-NAME：哔哩哔哩客户端名称；本机当前未运行，待核实。
   - PROCESS-NAME,bilibili.exe
   - PROCESS-NAME,Bilibili.exe
   - PROCESS-NAME,哔哩哔哩.exe
