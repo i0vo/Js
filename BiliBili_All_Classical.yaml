@@ -8,6 +8,13 @@ payload:
   - DOMAIN-SUFFIX,douyin.com
   - DOMAIN-SUFFIX,iesdouyin.com
   # 来源：blackmatrix7/ios_rule_script 的 DouYin 规则集。
+  # custom: 刷抖音时实测的共享资源主机，仅匹配这些域名。
+  - DOMAIN,p-pc-weboff.byteimg.com
+  - DOMAIN,lf-dy-gr-sourcecdn.bytegecko.com
+  - DOMAIN,lf-normal-gr-sourcecdn.bytegecko.com
+  - DOMAIN,lf-webcast-gr-sourcecdn.bytegecko.com
+  - DOMAIN,lf3-short.ibytedapm.com
+  - DOMAIN,mssdk.bytedance.com
   - DOMAIN,lf3-static.bytednsdoc.com
   - DOMAIN,v5-dy-o-abtest.zjcdn.com
   - DOMAIN-SUFFIX,amemv.com
