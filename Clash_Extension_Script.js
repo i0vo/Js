@@ -14,7 +14,7 @@ const HEALTH_CHECK = {
 };
 
 // custom: 固定本次规则版本，避免 main 分支的 CDN 缓存混用新旧规则。
-const RULE_REPO = "https://cdn.jsdelivr.net/gh/i0vo/Js@bd3732c97db7c88737375b5a852ae219f10b88ec/";
+const RULE_REPO = "https://cdn.jsdelivr.net/gh/i0vo/Js@a53f27a39c35cb81d5fdf61019868d7f8d5a4df3/";
 const DEFAULT_NODE = "香港HK-B01";
 
 function unique(items) {
@@ -166,7 +166,15 @@ function main(config) {
     "RULE-SET,QQ,💬 微信/QQ",
     "RULE-SET,NetEaseMusic,🎵 网易云",
     // custom: 抖音网页应用按域名直连，独立于哔哩哔哩组选择和旧版规则缓存。
+    // custom: 已观察的共享资源主机优先直连，不匹配整个字节域名。
+    "DOMAIN,p-pc-weboff.byteimg.com,DIRECT",
+    "DOMAIN,lf-dy-gr-sourcecdn.bytegecko.com,DIRECT",
+    "DOMAIN,lf-normal-gr-sourcecdn.bytegecko.com,DIRECT",
+    "DOMAIN,lf-webcast-gr-sourcecdn.bytegecko.com,DIRECT",
+    "DOMAIN,lf3-short.ibytedapm.com,DIRECT",
+    "DOMAIN,mssdk.bytedance.com,DIRECT",
     "DOMAIN-SUFFIX,douyin.com,DIRECT",
+    "DOMAIN-SUFFIX,douyincdn.com,DIRECT",
     "DOMAIN-SUFFIX,douyinvod.com,DIRECT",
     "DOMAIN-SUFFIX,douyinpic.com,DIRECT",
     "DOMAIN-SUFFIX,douyinstatic.com,DIRECT",
