@@ -12,6 +12,11 @@ payload:
   - DOMAIN,v5-dy-o-abtest.zjcdn.com
   - DOMAIN-SUFFIX,amemv.com
   - DOMAIN-SUFFIX,douyincdn.com
+  # custom: 覆盖网页端直播及关联 CDN，避免落入 ChinaMax 代理。
+  - DOMAIN-SUFFIX,douyinliving.com
+  - DOMAIN-SUFFIX,idouyinliving.com
+  - DOMAIN-SUFFIX,idouyinpic.com
+  - DOMAIN-SUFFIX,idouyinstatic.com
   - DOMAIN-SUFFIX,douyinpic.com
   - DOMAIN-SUFFIX,douyinstatic.com
   - DOMAIN-SUFFIX,douyinvod.com
