@@ -14,7 +14,7 @@ const HEALTH_CHECK = {
 };
 
 // custom: 固定本次规则版本，避免 main 分支的 CDN 缓存混用新旧规则。
-const RULE_REPO = "https://cdn.jsdelivr.net/gh/i0vo/Js@7b2f85bc06ef3d701e26dc5e2fc7d74a6c2e89ce/";
+const RULE_REPO = "https://cdn.jsdelivr.net/gh/i0vo/Js@bd3732c97db7c88737375b5a852ae219f10b88ec/";
 const DEFAULT_NODE = "香港HK-B01";
 
 function unique(items) {
@@ -165,6 +165,16 @@ function main(config) {
     "RULE-SET,WeChat,💬 微信/QQ",
     "RULE-SET,QQ,💬 微信/QQ",
     "RULE-SET,NetEaseMusic,🎵 网易云",
+    // custom: 抖音网页应用按域名直连，独立于哔哩哔哩组选择和旧版规则缓存。
+    "DOMAIN-SUFFIX,douyin.com,DIRECT",
+    "DOMAIN-SUFFIX,douyinvod.com,DIRECT",
+    "DOMAIN-SUFFIX,douyinpic.com,DIRECT",
+    "DOMAIN-SUFFIX,douyinstatic.com,DIRECT",
+    "DOMAIN-SUFFIX,douyinliving.com,DIRECT",
+    "DOMAIN-SUFFIX,idouyinvod.com,DIRECT",
+    "DOMAIN-SUFFIX,idouyinpic.com,DIRECT",
+    "DOMAIN-SUFFIX,idouyinstatic.com,DIRECT",
+    "DOMAIN-SUFFIX,idouyinliving.com,DIRECT",
     "RULE-SET,BiliBili,📺 哔哩哔哩",
     "RULE-SET,Telegram,✈️ Telegram",
     "RULE-SET,GlobalAI,🤖 AI",
